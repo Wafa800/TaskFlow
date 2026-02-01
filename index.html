@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Tajawal:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light" class="lang-en" dir="ltr">
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <span>✓</span>
+                <span>TaskFlow</span>
+            </div>
+            <nav>
+                <ul>
+                    <li>
+                        <a href="index.html" class="active">
+                            <span class="en-only">Dashboard</span>
+                            <span class="ar-only">لوحة التحكم</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tasks.html">
+                            <span class="en-only">Tasks</span>
+                            <span class="ar-only">المهام</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="notes.html">
+                            <span class="en-only">Notes</span>
+                            <span class="ar-only">الملاحظات</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="header-controls">
+                <button class="icon-btn" id="themeToggle">🌙</button>
+                <button class="icon-btn" id="langToggle">🌐</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="dashboard-grid">
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <div class="sidebar-title">
+                        <span class="en-only">FILTERS</span>
+                        <span class="ar-only">التصفية</span>
+                    </div>
+                    
+                    <div class="sidebar-item active" data-filter="all">
+                        <span class="en-only">📊 All Tasks</span>
+                        <span class="ar-only">📊 كل المهام</span>
+                        <span class="count" id="count-all">0</span>
+                    </div>
+                    
+                    <div class="sidebar-item" data-filter="today">
+                        <span class="en-only">⏰ Today</span>
+                        <span class="ar-only">⏰ اليوم</span>
+                        <span class="count" id="count-today">0</span>
+                    </div>
+                    
+                    <div class="sidebar-item" data-filter="important">
+                        <span class="en-only">⭐ Important</span>
+                        <span class="ar-only">⭐ مهم</span>
+                        <span class="count" id="count-important">0</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">
+                        <span class="en-only">CATEGORIES</span>
+                        <span class="ar-only">الفئات</span>
+                    </div>
+                    
+                    <div class="sidebar-item" data-filter="work">
+                        <span class="en-only">💼 Work</span>
+                        <span class="ar-only">💼 عمل</span>
+                        <span class="count" id="count-work">0</span>
+                    </div>
+                    
+                    <div class="sidebar-item" data-filter="personal">
+                        <span class="en-only">🏠 Personal</span>
+                        <span class="ar-only">🏠 شخصي</span>
+                        <span class="count" id="count-personal">0</span>
+                    </div>
+                    
+                    <div class="sidebar-item" data-filter="shopping">
+                        <span class="en-only">🛒 Shopping</span>
+                        <span class="ar-only">🛒 تسوق</span>
+                        <span class="count" id="count-shopping">0</span>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <div class="welcome-section">
+                    <h1>
+                        <span class="en-only">Welcome back! 👋</span>
+                        <span class="ar-only">مرحباً بعودتك! 👋</span>
+                    </h1>
+                    
+                    <p>
+                        <span class="en-only">Stay organized and productive with your tasks</span>
+                        <span class="ar-only">ابقَ منظماً ومنتجاً مع مهامك</span>
+                    </p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value" id="totalTasks">0</div>
+                                <div class="stat-label">
+                                    <span class="en-only">Total Tasks</span>
+                                    <span class="ar-only">إجمالي المهام</span>
+                                </div>
+                            </div>
+                            <div class="stat-icon primary">📋</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value" id="completedTasks">0</div>
+                                <div class="stat-label">
+                                    <span class="en-only">Completed</span>
+                                    <span class="ar-only">مكتمل</span>
+                                </div>
+                            </div>
+                            <div class="stat-icon success">✓</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value" id="activeTasks">0</div>
+                                <div class="stat-label">
+                                    <span class="en-only">Active</span>
+                                    <span class="ar-only">نشط</span>
+                                </div>
+                            </div>
+                            <div class="stat-icon warning">⏳</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tasks-section">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <span class="en-only">Recent Tasks</span>
+                            <span class="ar-only">المهام الأخيرة</span>
+                        </h2>
+                        
+                        <a href="tasks.html" class="btn-primary">
+                            <span>+</span>
+                            <span class="en-only">View All Tasks</span>
+                            <span class="ar-only">عرض كل المهام</span>
+                        </a>
+                    </div>
+
+                    <div class="task-list" id="tasksList">
+                        <div class="empty-state">
+                            <div class="empty-icon">📋</div>
+                            <h3 class="empty-title">
+                                <span class="en-only">No tasks yet</span>
+                                <span class="ar-only">لا توجد مهام بعد</span>
+                            </h3>
+                            <p class="empty-text">
+                                <span class="en-only">Create your first task to get started</span>
+                                <span class="ar-only">أنشئ مهمتك الأولى للبدء</span>
+                            </p>
+                            <a href="tasks.html" class="btn-primary" style="margin-top: 1rem;">
+                                <span>+</span>
+                                <span class="en-only">Add Task</span>
+                                <span class="ar-only">إضافة مهمة</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

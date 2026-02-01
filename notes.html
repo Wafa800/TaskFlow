@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Notes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Tajawal:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light" class="lang-en" dir="ltr">
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <span>✓</span>
+                <span>TaskFlow</span>
+            </div>
+            <nav>
+                <ul>
+                    <li>
+                        <a href="index.html">
+                            <span class="en-only">Dashboard</span>
+                            <span class="ar-only">لوحة التحكم</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tasks.html">
+                            <span class="en-only">Tasks</span>
+                            <span class="ar-only">المهام</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="notes.html" class="active">
+                            <span class="en-only">Notes</span>
+                            <span class="ar-only">الملاحظات</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="header-controls">
+                <button class="icon-btn" id="themeToggle">🌙</button>
+                <button class="icon-btn" id="langToggle">🌐</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="notes-grid">
+            <aside class="notes-sidebar">
+                <div class="sidebar-header">
+                    <h2 class="sidebar-title">
+                        <span class="en-only">My Notes</span>
+                        <span class="ar-only">ملاحظاتي</span>
+                    </h2>
+                    <button class="icon-btn" id="newNoteBtn" title="New Note">+</button>
+                </div>
+
+                <div id="notesList">
+                    <div class="empty-state">
+                        <div class="empty-icon">📝</div>
+                        <p class="empty-text">
+                            <span class="en-only">No notes yet</span>
+                            <span class="ar-only">لا توجد ملاحظات</span>
+                        </p>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="notes-main">
+                <input 
+                    type="text" 
+                    class="note-title-input" 
+                    id="noteTitle"
+                    placeholder="Untitled Note"
+                >
+
+                <div class="note-editor">
+                    <textarea 
+                        class="note-textarea" 
+                        id="noteContent"
+                        placeholder="Start writing..."
+                    ></textarea>
+                </div>
+
+                <div class="note-meta">
+                    <div class="meta-info">
+                        <span class="en-only">Auto-saved</span>
+                        <span class="ar-only">حفظ تلقائي</span>
+                    </div>
+                    <div class="note-actions">
+                        <button class="btn-primary" id="saveNote">
+                            <span>💾</span>
+                            <span class="en-only">Save</span>
+                            <span class="ar-only">حفظ</span>
+                        </button>
+                        <button class="btn-secondary" id="deleteNote">
+                            <span>🗑️</span>
+                            <span class="en-only">Delete</span>
+                            <span class="ar-only">حذف</span>
+                        </button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

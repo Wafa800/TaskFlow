@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Tasks</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Tajawal:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light" class="lang-en" dir="ltr">
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <span>✓</span>
+                <span>TaskFlow</span>
+            </div>
+            <nav>
+                <ul>
+                    <li>
+                        <a href="index.html">
+                            <span class="en-only">Dashboard</span>
+                            <span class="ar-only">لوحة التحكم</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tasks.html" class="active">
+                            <span class="en-only">Tasks</span>
+                            <span class="ar-only">المهام</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="notes.html">
+                            <span class="en-only">Notes</span>
+                            <span class="ar-only">الملاحظات</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="header-controls">
+                <button class="icon-btn" id="themeToggle">🌙</button>
+                <button class="icon-btn" id="langToggle">🌐</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="task-form">
+            <h2 class="section-title">
+                <span class="en-only">Add New Task</span>
+                <span class="ar-only">إضافة مهمة جديدة</span>
+            </h2>
+            
+            <form id="taskForm">
+                <div class="form-group">
+                    <label class="form-label">
+                        <span class="en-only">Task Title *</span>
+                        <span class="ar-only">عنوان المهمة *</span>
+                    </label>
+                    <input type="text" class="form-input" id="taskTitle" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <span class="en-only">Description</span>
+                        <span class="ar-only">الوصف</span>
+                    </label>
+                    <textarea class="form-textarea" id="taskDescription"></textarea>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <span class="en-only">Date</span>
+                            <span class="ar-only">التاريخ</span>
+                        </label>
+                        <input type="date" class="form-input" id="taskDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <span class="en-only">Time</span>
+                            <span class="ar-only">الوقت</span>
+                        </label>
+                        <input type="time" class="form-input" id="taskTime">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <span class="en-only">Category</span>
+                            <span class="ar-only">الفئة</span>
+                        </label>
+                        <select class="form-select" id="taskCategory">
+                            <option value="work">💼 <span class="en-only">Work</span><span class="ar-only">عمل</span></option>
+                            <option value="personal">🏠 <span class="en-only">Personal</span><span class="ar-only">شخصي</span></option>
+                            <option value="shopping">🛒 <span class="en-only">Shopping</span><span class="ar-only">تسوق</span></option>
+                            <option value="health">💪 <span class="en-only">Health</span><span class="ar-only">صحة</span></option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <span class="en-only">Priority</span>
+                            <span class="ar-only">الأولوية</span>
+                        </label>
+                        <select class="form-select" id="taskPriority">
+                            <option value="low"><span class="en-only">Low</span><span class="ar-only">منخفض</span></option>
+                            <option value="medium" selected><span class="en-only">Medium</span><span class="ar-only">متوسط</span></option>
+                            <option value="high"><span class="en-only">High</span><span class="ar-only">عالي</span></option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">
+                        <span>+</span>
+                        <span class="en-only">Add Task</span>
+                        <span class="ar-only">إضافة مهمة</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="tasks-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="en-only">All Tasks</span>
+                    <span class="ar-only">كل المهام</span>
+                </h2>
+            </div>
+
+            <div class="task-list" id="tasksList">
+                <div class="empty-state">
+                    <div class="empty-icon">📋</div>
+                    <h3 class="empty-title">
+                        <span class="en-only">No tasks found</span>
+                        <span class="ar-only">لا توجد مهام</span>
+                    </h3>
+                    <p class="empty-text">
+                        <span class="en-only">Add a new task to get started</span>
+                        <span class="ar-only">أضف مهمة جديدة للبدء</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
